@@ -9,11 +9,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['pypy3.11']
+        python-version: ['pypy-3.11-v7.3.21']
     steps:
     - name: Checkout code
       uses: actions/checkout@main
-    - uses: v-HarithaVattikuti/setup-python@pypyupg
+    - name: Setup Python
+      uses: actions/setup-python@main
       with:
         python-version: ${{ matrix.python-version }}
 
@@ -24,3 +25,25 @@ jobs:
         python -m pip install requests
         pip --version
         
+  test-fix:
+    name: Demonstrate PyPy pip issue fix
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['pypy-3.11-v7.3.21']
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@main
+    - name: Setup Python
+      uses: v-HarithaVattikuti/setup-python@pypyupg
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Use pip
+      run : |
+        pip --version
+        python -m pip install --upgrade pip
+        python -m pip install requests
+        pip --version
