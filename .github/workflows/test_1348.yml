@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['pypy-3.11']
+        python-version: ['pypy-3.11-v7.3.21']
     steps:
     - name: Checkout code
       uses: actions/checkout@main
@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['pypy-3.11']
+        python-version: ['pypy-3.11-v7.3.21']
     steps:
     - name: Checkout code
       uses: actions/checkout@main
