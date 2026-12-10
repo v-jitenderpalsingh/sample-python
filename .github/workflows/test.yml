@@ -19,7 +19,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - name: Populate tool cache with OLD action
+      - name: Populate tool cache
         uses: v-jitenderpalsingh/setup-python@test-pypy
         with:
           python-version: pypy-3.11
