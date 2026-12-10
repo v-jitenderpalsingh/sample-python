@@ -44,6 +44,6 @@ jobs:
     - name: Use pip
       run : |
         pip --version
-        python -m pip install --upgrade pip
+        python -m pip install pip==26.1.2
         python -m pip install requests
         pip --version
