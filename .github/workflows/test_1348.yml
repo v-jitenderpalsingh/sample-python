@@ -9,7 +9,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['pypy-3.11-v7.3.21']
+        python-version: ['pypy-3.11']
     steps:
     - name: Checkout code
       uses: actions/checkout@main
@@ -32,12 +32,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python-version: ['pypy-3.11-v7.3.21']
+        python-version: ['pypy-3.11']
     steps:
     - name: Checkout code
       uses: actions/checkout@main
     - name: Setup Python
-      uses: v-HarithaVattikuti/setup-python@pypyupg
+      uses: v-jitenderpalsingh/setup-python@test-pypy
       with:
         python-version: ${{ matrix.python-version }}
 
